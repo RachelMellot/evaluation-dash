@@ -5,34 +5,40 @@ import dash
 import pandas as pd
 from dash import Input, Output, callback, dash_table, dcc, html
 
+# enregistre la page pour multi-pages
 dash.register_page(__name__, path="/", name="Table")
 
 ALL_VALUE = "__all__"
+# Colonnes a masquer
 HIDDEN_COLUMNS = {"Unnamed: 0", "4046", "4225", "4770", "Small Bags", "Large Bags", "XLarge Bags"}
+# Def ordre d'affichage 
 TARGET_ORDER = ["Date", "AveragePrice", "Total Volume", "Total Bags", "type", "year", "region"]
 
 
 def load_data() -> pd.DataFrame:
+    """Charge et nettoie le CSV principal."""
     csv_path = Path(__file__).resolve().parents[1] / "datas" / "avocado.csv"
     df = pd.read_csv(csv_path)
 
+    # Supprime les colonnes d'index
     unnamed_cols = [c for c in df.columns if c.lower().startswith("unnamed")]
     if unnamed_cols:
         df = df.drop(columns=unnamed_cols, errors="ignore")
-
+    # Harmonisation de la date
     if "Date" in df.columns:
         date_series = pd.to_datetime(df["Date"], errors="coerce")
         df["Date"] = date_series.dt.strftime("%Y-%m-%dT%H:%M:%S").fillna(df["Date"].astype(str))
 
     return df
 
-
 df_base = load_data()
 
+# Seules les colonnes presentes dans le CSV et non masquees sont affichees.
 available_columns = [c for c in TARGET_ORDER if c in df_base.columns and c not in HIDDEN_COLUMNS]
 if not available_columns:
     available_columns = [c for c in df_base.columns if c not in HIDDEN_COLUMNS]
 
+# Valeurs des filtres sans doublons
 region_values = sorted(df_base["region"].dropna().unique().tolist()) if "region" in df_base.columns else []
 type_values = sorted(df_base["type"].dropna().unique().tolist()) if "type" in df_base.columns else []
 
@@ -42,6 +48,9 @@ type_options = [{"label": "Tous", "value": ALL_VALUE}] + [{"label": t, "value": 
 default_region = region_values[0] if region_values else None
 default_type = ALL_VALUE
 
+# On définit le layout de la page avec 
+# - des dropdowns pour les filtres 
+# - une table pour les données
 layout = html.Div(
     [
         html.Div(
@@ -73,6 +82,7 @@ layout = html.Div(
             ],
             style={"display": "flex", "gap": "22px", "marginBottom": "16px", "flexWrap": "wrap"},
         ),
+        # on définit la table Dash avec les données et les styles personnalisés
         dash_table.DataTable(
             id="table-avocado",
             columns=[{"name": c, "id": c} for c in available_columns],
@@ -110,6 +120,7 @@ layout = html.Div(
             ],
         ),
     ],
+    # styles globaux de la page
     style={
         "width": "100%",
         "margin": "0",
@@ -118,7 +129,7 @@ layout = html.Div(
     },
 )
 
-
+# On définit un callback pour mettre à jour les données de la table en fonction des filtres sélectionnés
 @callback(
     Output("table-avocado", "data"),
     Input("table-region-dropdown", "value"),
@@ -137,3 +148,5 @@ def update_table(selected_region: str, selected_type: str):
         return []
 
     return df[available_columns].to_dict("records")
+# la fonction de callback filtre les données en fonction des valeurs sélectionnées dans les dropdowns 
+# et met à jour la table avec les données filtrées.
