@@ -1,16 +1,5 @@
 # page 3
 
-# La page 3 doit permettre de manipuler les 3 fichiers Markdown fournis (expli1.md, expli2.md et expli3.md) et
-# d’afficher leur contenu dans un composant "accordion". Cette page portera le nom "markdown.py".
-
-# Vous devez placer les éléments suivants dans votre layout pour la page 3 :
-# Un titre
-# Un composant "accordion" avec trois sections, chacune correspondant à un fichier Markdown
-# (expli1.md, expli2.md et expli3.md).
-
-# Chaque section de l’accordion doit afficher le contenu du fichier Markdown correspondant lorsqu’elle
-# est ouverte.
-
 from pathlib import Path
 
 import dash
@@ -39,7 +28,7 @@ def accordion_section(title: str, markdown_text: str, is_open: bool = False):
                 style={
                     "padding": "14px 18px",
                     "cursor": "pointer",
-                    "fontSize": "28px",
+                    "fontSize": "15px",
                     "color": "#3a3f46",
                     "listStyle": "none",
                     "backgroundColor": "#f7f7f7",
@@ -51,7 +40,7 @@ def accordion_section(title: str, markdown_text: str, is_open: bool = False):
                 style={
                     "padding": "20px 24px",
                     "backgroundColor": "white",
-                    "fontSize": "30px",
+                    "fontSize": "15px",
                     "lineHeight": "1.7",
                     "color": "#2d3338",
                 },
@@ -74,7 +63,7 @@ layout = html.Div(
             "Presentation de Dash",
             style={
                 "color": "white",
-                "fontSize": "56px",
+                "fontSize": "30px",
                 "fontWeight": "700",
                 "textAlign": "center",
                 "padding": "36px 12px",
