@@ -7,20 +7,22 @@ from dash import dcc, html
 
 dash.register_page(__name__, path="/markdown", name="Markdown")
 
-
+# On définit une fonction pour lire les fichiers markdown d'explication et les afficher dans des sections accordéon sur la page d'aide en ligne.
 def read_md(filename: str) -> str:
+    """Lit un fichier markdown et retourne son contenu sous forme de chaîne de caractères."""
     md_path = Path(__file__).resolve().parents[1] / "sujet" / filename
     if not md_path.exists():
         return f"# Fichier introuvable\n\n`{md_path}`"
     return md_path.read_text(encoding="utf-8")
 
-
+# On lit les fichiers markdown d'explication pour les différentes sections de la page d'aide en ligne.
 content_accueil = read_md("expli1.md")
 content_layout = read_md("expli2.md")
 content_callback = read_md("expli3.md")
 
-
+# On définit une fonction pour créer une section accordéon avec un titre et du contenu markdown.
 def accordion_section(title: str, markdown_text: str, is_open: bool = False):
+    """Crée une section accordéon avec un titre et du contenu markdown."""
     return html.Details(
         [
             html.Summary(
@@ -34,7 +36,7 @@ def accordion_section(title: str, markdown_text: str, is_open: bool = False):
                     "backgroundColor": "#f7f7f7",
                     "borderBottom": "1px solid #d9d9d9",
                 },
-            ),
+            ), # le titre de la section accordéon 
             html.Div(
                 dcc.Markdown(markdown_text),
                 style={
@@ -44,19 +46,21 @@ def accordion_section(title: str, markdown_text: str, is_open: bool = False):
                     "lineHeight": "1.7",
                     "color": "#2d3338",
                 },
-            ),
+            ), # le contenu de la section accordéon affiché en markdown
         ],
-        open=is_open,
+        open=is_open, # indique si la section accordéon est ouverte ou fermée par défaut
         style={
             "border": "1px solid #d6d6d6",
             "borderRadius": "6px",
             "overflow": "hidden",
             "marginBottom": "10px",
             "backgroundColor": "white",
-        },
+        }, # les styles pour la section accordéon
     )
 
-
+# On définit le layout de la page d'aide en ligne avec 
+# - un header 
+# - des sections accordéon pour chaque thème d'explication.
 layout = html.Div(
     [
         html.Div(
@@ -79,7 +83,7 @@ layout = html.Div(
                 ),
                 "backgroundSize": "100px 100px",
             },
-        ),
+        ), # le header de la page d'aide en ligne
         html.Div(
             [
                 accordion_section("Accueil", content_accueil, is_open=False),
@@ -92,7 +96,7 @@ layout = html.Div(
                 "borderRadius": "6px",
                 "border": "1px solid #d8d8d8",
             },
-        ),
+        ), # les sections accordéon pour chaque thème d'explication de la page d'aide en ligne
     ],
     style={
         "width": "100%",
