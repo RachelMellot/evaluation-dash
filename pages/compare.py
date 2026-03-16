@@ -1,18 +1,4 @@
 # page 2
-# La page 2 doit permettre de comparer l’évolution du prix moyen des avocats au fil du temps entre deux régions.
-# Vous devez créer deux graphiques côte à côte, chacun affichant l’évolution du prix moyen des avocats pour une région
-# différente. Les utilisateurs doivent pouvoir sélectionner les régions à comparer à l’aide de menus déroulants. Cette page
-# portera le nom "compare.py".
-
-# Vous devez placer les éléments suivants dans votre layout pour la page 2 :
-# Sur une première ligne, deux menus déroulants pour sélectionner les régions à comparer.
-# Sur une deuxième ligne :
-# Le graphique pour afficher l’évolution du prix moyen des avocats au fil du temps de la
-# première région sélectionnée
-# Le graphique pour afficher l’évolution du prix moyen des avocats au fil du temps de la
-# deuxième région sélectionnée
-# Vous essaierez de vous approcher le plus possible du design présenté ci-dessous, en utilisant les
-# composants de Dash et les options de style disponibles.
 
 from pathlib import Path
 
