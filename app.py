@@ -1,16 +1,20 @@
 from dash import Dash, dcc, html
 import dash
 
+# Active le mode multi-pages Dash
 app = Dash(__name__, use_pages=True, suppress_callback_exceptions=True)
 server = app.server
 
+# Liens de navigation affiches dans le bandeau en haut
 NAV_ITEMS = [
     ("Affichage des données", "/"),
     ("Comparaison entre région", "/compare"),
     ("Aide en ligne", "/markdown"),
 ]
 
-# layout de l'application avec un header et 
+# Layout global de l'application:
+# - un header commun a toutes les pages
+# - puis le conteneur des pages Dash
 app.layout = html.Div(
     [
         html.Div(
