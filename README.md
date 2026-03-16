@@ -10,9 +10,12 @@ L'objectif est de construire une petite application de data visualisation intera
 
 ## A quoi sert ce repo
 
-- Centraliser le code de l'application Dash (fichier principal `app.py`).
-- Organiser eventuellement des pages supplementaires dans le dossier `pages/`.
-- Servir de support pour l'evaluation (code + structure + execution).
+Application Dash multi-pages realisée dans le cadre de l'evaluation M2 MECEN.
+
+- Page 1 (`/table`) : tableau filtre par region et type d'avocat.
+- Page 2 (`/compare`) : comparaison du prix moyen dans le temps entre deux regions.
+- Page 3 (`/markdown`) : affichage de contenus Markdown dans un accordion.
+
 
 ## Stack technique
 
@@ -23,7 +26,7 @@ L'objectif est de construire une petite application de data visualisation intera
 
 ## Structure actuelle
 
-- `app.py` : point d'entree de l'application Dash.
+- `app.py` : application Dash.
 - `pages/` : pages secondaires Dash.
 - `pyproject.toml` : configuration du projet et dependances.
 - `README.md` : presentation du projet.
