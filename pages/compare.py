@@ -87,6 +87,12 @@ def build_region_figure(df: pd.DataFrame, region_name: str):
         yaxis_title="Prix moyen ($)",
         title_font_size=12,
     )
+    fig.update_xaxes(
+        tickformat="%b %Y",
+        dtick="M6",
+        ticklabelmode="period",
+        hoverformat="%b %Y",
+    )
     return fig
 
 
