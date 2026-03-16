@@ -1,23 +1,4 @@
 # page 1
-# La page 1 va permettre d’afficher dans un tableau les données du jeu de données. 
-# Cette page doit comporter des menus déroulants pour filtrer les données affichées dans le tableau en fonction de la région et du type d’avocat.
-
-# Un menu déroulant pour sélectionner la région.
-# Un menu déroulant pour sélectionner le type d’avocat.
-# Un composant de tableau pour afficher les données.
-
-#  Le premier menu déroulant doit proposer la liste des régions sans doublon.
-#  Le second menu déroulant doit proposer la liste des types d’avocats sans doublon et proposer la
-#possibilité de sélectionner les deux types d’avocats en même temps (Tous).
-#   Le tableau ne doit pas afficher les colonnes suivantes :
-# "Unnamed : 0"
-# "4046"
-# "4225"
-# "4770"
-# "Small Bags"
-# "Large Bags"
-# "XLarge Bags"
-
 from pathlib import Path
 
 import dash
@@ -39,7 +20,6 @@ def load_data() -> pd.DataFrame:
     if unnamed_cols:
         df = df.drop(columns=unnamed_cols, errors="ignore")
 
-    # Format date pour coller a la maquette: YYYY-MM-DDT00:00:00
     if "Date" in df.columns:
         date_series = pd.to_datetime(df["Date"], errors="coerce")
         df["Date"] = date_series.dt.strftime("%Y-%m-%dT%H:%M:%S").fillna(df["Date"].astype(str))
