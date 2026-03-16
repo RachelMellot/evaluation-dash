@@ -6,21 +6,20 @@ server = app.server
 
 app.layout = html.Div(
     [
-        html.H1("Evaluation Dash - Tableau de bord"),
         html.Nav(
             [
                 dcc.Link(
                     page["name"],
                     href=page["relative_path"],
-                    style={"marginRight": "12px"},
+                    style={"marginRight": "12px", "textDecoration": "none"},
                 )
                 for page in dash.page_registry.values()
-            ]
+            ],
+            style={"maxWidth": "1030px", "margin": "10px auto 0 auto"},
         ),
-        html.Hr(),
         dash.page_container,
     ],
-    style={"maxWidth": "1100px", "margin": "0 auto", "padding": "16px"},
+    style={"minHeight": "100vh", "padding": "10px 14px", "backgroundColor": "#f3f3f3"},
 )
 
 if __name__ == "__main__":
