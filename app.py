@@ -52,10 +52,11 @@ app.layout = html.Div(
         dash.page_container,
     ],
     style={
-        "maxWidth": "1030px",
-        "margin": "20px auto",
+        "width": "100%",
+        "minHeight": "100vh",
+        "margin": "0",
         "backgroundColor": "#e8e8e8",
-        "padding": "14px",
+        "padding": "0",
     },
 )
 

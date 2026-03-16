@@ -157,8 +157,8 @@ layout = html.Div(
         ),
     ],
     style={
-        "maxWidth": "1030px",
-        "margin": "20px auto",
+        "width": "100%",
+        "margin": "0",
         "padding": "12px",
         "backgroundColor": "#e8e8e8",
     },
