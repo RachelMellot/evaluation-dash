@@ -10,6 +10,7 @@ NAV_ITEMS = [
     ("Aide en ligne", "/markdown"),
 ]
 
+# layout de l'application avec un header et 
 app.layout = html.Div(
     [
         html.Div(
@@ -54,8 +55,6 @@ app.layout = html.Div(
         "maxWidth": "1030px",
         "margin": "20px auto",
         "backgroundColor": "#e8e8e8",
-        "border": "1px solid #4f4f4f",
-        "boxShadow": "12px 12px 0 #8c8c8c",
         "padding": "14px",
     },
 )

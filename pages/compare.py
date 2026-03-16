@@ -161,9 +161,6 @@ layout = html.Div(
         "margin": "20px auto",
         "padding": "12px",
         "backgroundColor": "#e8e8e8",
-        "borderRadius": "4px",
-        "border": "1px solid #cfd3d7",
-        "boxShadow": "12px 12px 0 #8c8c8c",
     },
 )
 
